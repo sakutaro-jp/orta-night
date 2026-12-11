@@ -100,6 +100,15 @@
     padding-top:14px;
   }
   a.map{color:var(--ink);font-weight:700;}
+
+  .cd-box{border:3px solid var(--ink);padding:16px 14px 14px;margin:18px 0;background:#fffdf6;}
+  .cd-head{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;margin-bottom:12px;}
+  .cd-head .cd-en{letter-spacing:.12em;}
+  .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .cd-cell{border:3px solid var(--ink);text-align:center;padding:12px 2px 10px;background:#fffdf6;}
+  .cd-cell .cd-num{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;}
+  .cd-cell .cd-unit{font-size:12px;font-weight:900;letter-spacing:.18em;margin-top:8px;}
+  .cd-note{margin-top:12px;font-weight:700;}
 </style>
 </head>
 <body>
@@ -116,7 +125,16 @@
 
   <img class="flyer" src="flyer.jpg" alt="オルタNIGHT フライヤー">
 
-  <div class="countdown" id="countdown">開催まで あと <span class="num">―</span> 日</div>
+  <div class="cd-box" id="countdown">
+    <div class="cd-head"><span>開催まで</span><span class="cd-en">COUNTDOWN</span></div>
+    <div class="cd-grid">
+      <div class="cd-cell"><div class="cd-num" id="cd-days">--</div><div class="cd-unit">DAYS</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-hours">--</div><div class="cd-unit">HOURS</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-min">--</div><div class="cd-unit">MIN</div></div>
+      <div class="cd-cell"><div class="cd-num" id="cd-sec">--</div><div class="cd-unit">SEC</div></div>
+    </div>
+    <div class="cd-note">2027年2月13日（土）17:00 OPEN までの残り時間です。</div>
+  </div>
 
   <h2>開催概要</h2>
   <table>
@@ -136,7 +154,11 @@
   </div>
 
   <h2>ご予約</h2>
-  <p>ご予約は、主催・朔太郎へのDM（Threads / Instagram）か、Googleフォームから受け付けています。お名前と人数をお知らせください。</p>
+  <p>ご予約は、Googleフォームか、主催・朔太郎へのDM（Threads / Instagram）から受け付けています。お名前と人数をお知らせください。</p>
+  <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfbOnAWrp_IKYYYIlbrL8glDdUqWYaJeg2D7kDNEjhVnLKiLA/viewform" target="_blank" rel="noopener">
+    Googleフォームで予約する
+    <small>フォームが開きます</small>
+  </a>
   <a class="cta" href="https://www.threads.net/@_jedimaster2" target="_blank" rel="noopener">
     ThreadsのDMで予約する
     <small>主催：朔太郎（@_jedimaster2）</small>
@@ -144,10 +166,6 @@
   <a class="cta" href="https://www.instagram.com/_jedimaster2" target="_blank" rel="noopener">
     InstagramのDMで予約する
     <small>主催：朔太郎（@_jedimaster2）</small>
-  </a>
-  <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfbOnAWrp_IKYYYIlbrL8glDdUqWYaJeg2D7kDNEjhVnLKiLA/viewform" target="_blank" rel="noopener">
-    Googleフォームで予約する
-    <small>フォームが開きます</small>
   </a>
   <p class="note">※限定35人のため、定員になり次第締め切ります。お早めにどうぞ。</p>
 
@@ -157,19 +175,21 @@
 <script>
   (function(){
     var target = new Date('2027-02-13T17:00:00+09:00').getTime();
-    var el = document.getElementById('countdown');
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
     function tick(){
       var diff = target - Date.now();
-      if (diff <= 0) {
-        el.textContent = '本日開催！ OPEN 17:00 / START 18:00';
-        return;
-      }
+      if (diff < 0) diff = 0;
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor(diff % 86400000 / 3600000);
-      el.innerHTML = '開催まで あと <span class="num">' + days + '</span> 日 <span class="num">' + hours + '</span> 時間';
+      var min = Math.floor(diff % 3600000 / 60000);
+      var sec = Math.floor(diff % 60000 / 1000);
+      document.getElementById('cd-days').textContent = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-min').textContent = pad(min);
+      document.getElementById('cd-sec').textContent = pad(sec);
     }
     tick();
-    setInterval(tick, 60000);
+    setInterval(tick, 1000);
   })();
 </script>
 </body>
