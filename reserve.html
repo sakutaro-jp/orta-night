@@ -8,6 +8,6 @@ const ENDPOINT='https://script.google.com/macros/s/AKfycbzq-hflUeUaeLT4qzVWWqjNl
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='送信中…';
 const data=Object.fromEntries(new FormData(e.target).entries());data.note=[data.dj_pillows&&'DJリクエスト（ピロウズ）: '+data.dj_pillows,data.dj_other&&'DJリクエスト（ピロウズ以外）: '+data.dj_other,data.encore&&'アンコール: '+data.encore].filter(Boolean).join(' / ');
 try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=JSON.parse(await r.text());if(!j.ok)throw 0;
-document.getElementById('code').textContent=j.code;e.target.style.display='none';document.getElementById('result').style.display='block';}
+document.getElementById('code').textContent=(j.codes?j.codes.join(' / '):j.code);e.target.style.display='none';document.getElementById('result').style.display='block';}
 catch(_){document.getElementById('err').textContent='送信できませんでした。時間をおいて再度お試しください。';btn.disabled=false;btn.textContent='申込む';}});
 </script></body></html>
